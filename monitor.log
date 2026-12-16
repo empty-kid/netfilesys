@@ -1,0 +1,219 @@
+/home/shhenok/nasmon/monitor.py:131: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+WARNING:root:Нет подписчиков для рассылки ошибки.
+/home/shhenok/nasmon/monitor.py:131: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+ERROR:root:Не удалось отправить сообщение в (808588500,): SOCKSHTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot9023276064:AAGuHG3XVgL__B8BKifmUeUNbYgBn-TUTlo/sendMessage (Caused by ConnectTimeoutError(<SOCKSHTTPSConnection(host='api.telegram.org', port=443) at 0x7fa7548ee3c0>, 'Connection to api.telegram.org timed out. (connect timeout=10)'))
+/home/shhenok/nasmon/monitor.py:131: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+ERROR:root:Не удалось отправить сообщение в (808588500,): SOCKSHTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot9023276064:AAGuHG3XVgL__B8BKifmUeUNbYgBn-TUTlo/sendMessage (Caused by ConnectTimeoutError(<SOCKSHTTPSConnection(host='api.telegram.org', port=443) at 0x7f748b22a540>, 'Connection to api.telegram.org timed out. (connect timeout=10)'))
+/home/shhenok/nasmon/monitor.py:131: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+ERROR:root:Не удалось отправить сообщение в (808588500,): SOCKSHTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot9023276064:AAGuHG3XVgL__B8BKifmUeUNbYgBn-TUTlo/sendMessage (Caused by ConnectTimeoutError(<SOCKSHTTPSConnection(host='api.telegram.org', port=443) at 0x7ff97f728710>, 'Connection to api.telegram.org timed out. (connect timeout=10)'))
+/home/shhenok/nasmon/monitor.py:131: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+ERROR:root:Не удалось отправить сообщение в (808588500,): SOCKSHTTPSConnectionPool(host='api.telegram.org', port=443): Max retries exceeded with url: /bot9023276064:AAGuHG3XVgL__B8BKifmUeUNbYgBn-TUTlo/sendMessage (Caused by ConnectTimeoutError(<SOCKSHTTPSConnection(host='api.telegram.org', port=443) at 0x7f9dc765aae0>, 'Connection to api.telegram.org timed out. (connect timeout=10)'))
+/home/shhenok/nasmon/monitor.py:135: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+WARNING:root:Нет подписчиков для рассылки ошибки.
+/home/shhenok/nasmon/monitor.py:146: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+WARNING:root:Нет подписчиков для рассылки ошибки.
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+Traceback (most recent call last):
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/synology_dsm.py", line 419, in _execute_request
+    response = await self._session.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 740, in start
+    with self._timer:
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/helpers.py", line 759, in __exit__
+    raise asyncio.TimeoutError from exc_val
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/shhenok/nasmon/monitor.py", line 209, in <module>
+    run_background_check()
+  File "/home/shhenok/nasmon/monitor.py", line 203, in run_background_check
+    asyncio.run(_run(check_storage=True, check_disks=True, check_fans=True,
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/monitor.py", line 166, in _run
+    await _check_storage(api, target_chat_id, send_errors)
+  File "/home/shhenok/nasmon/monitor.py", line 48, in _check_storage
+    await api.storage.update()
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/api/storage/storage.py", line 80, in update
+    raw_data = await self._dsm.get(self.API_KEY, "load_info")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/synology_dsm.py", line 268, in get
+    return await self._request("GET", api, method, params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/synology_dsm.py", line 363, in _request
+    response = await self._execute_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/synology_dsm.py", line 517, in _execute_request
+    raise SynologyDSMRequestException(exp) from exp
+synology_dsm.exceptions.SynologyDSMRequestException: {'api': None, 'code': -1, 'reason': 'Unknown', 'details': 'TimeoutError'}
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+Traceback (most recent call last):
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/synology_dsm.py", line 419, in _execute_request
+    response = await self._session.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 740, in start
+    with self._timer:
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/aiohttp/helpers.py", line 759, in __exit__
+    raise asyncio.TimeoutError from exc_val
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/shhenok/nasmon/monitor.py", line 209, in <module>
+    run_background_check()
+  File "/home/shhenok/nasmon/monitor.py", line 203, in run_background_check
+    asyncio.run(_run(check_storage=True, check_disks=True, check_fans=True,
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/monitor.py", line 168, in _run
+    await _check_disks(api, target_chat_id, send_errors)
+  File "/home/shhenok/nasmon/monitor.py", line 81, in _check_disks
+    await api.storage.update()
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/api/storage/storage.py", line 80, in update
+    raw_data = await self._dsm.get(self.API_KEY, "load_info")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/synology_dsm.py", line 268, in get
+    return await self._request("GET", api, method, params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/synology_dsm.py", line 363, in _request
+    response = await self._execute_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/shhenok/nasmon/.venv/lib/python3.12/site-packages/synology_dsm/synology_dsm.py", line 517, in _execute_request
+    raise SynologyDSMRequestException(exp) from exp
+synology_dsm.exceptions.SynologyDSMRequestException: {'api': None, 'code': -1, 'reason': 'Unknown', 'details': 'TimeoutError'}
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)
+/home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
+  connector=aiohttp.TCPConnector(verify_ssl=False)

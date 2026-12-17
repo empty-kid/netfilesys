@@ -217,3 +217,9 @@ synology_dsm.exceptions.SynologyDSMRequestException: {'api': None, 'code': -1, '
   connector=aiohttp.TCPConnector(verify_ssl=False)
 /home/shhenok/nasmon/monitor.py:154: DeprecationWarning: verify_ssl is deprecated, use ssl=False instead
   connector=aiohttp.TCPConnector(verify_ssl=False)
+WARNING:root:Не удалось прочитать /home/30p_shv@lab.graphicon.ru/netfilesys/alert_state.json: Expecting value: line 1 column 1 (char 0)
+WARNING:root:Не удалось прочитать /home/30p_shv@lab.graphicon.ru/netfilesys/alert_state.json: Expecting value: line 1 column 1 (char 0)
+WARNING:root:Не удалось прочитать /home/30p_shv@lab.graphicon.ru/netfilesys/alert_state.json: Expecting value: line 1 column 1 (char 0)
+WARNING:root:Не удалось прочитать /home/30p_shv@lab.graphicon.ru/netfilesys/alert_state.json: Expecting value: line 1 column 1 (char 0)
+WARNING:root:Не удалось прочитать /home/30p_shv@lab.graphicon.ru/netfilesys/alert_state.json: Expecting value: line 1 column 1 (char 0)
+WARNING:root:Не удалось прочитать /home/30p_shv@lab.graphicon.ru/netfilesys/alert_state.json: Expecting value: line 1 column 1 (char 0)

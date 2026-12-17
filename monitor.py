@@ -1,7 +1,9 @@
 import asyncio
 import aiohttp
 import logging
+import subprocess
 from synology_dsm import SynologyDSM
+from synology_dsm.api.core.hardware import FanSpeed
 
 from file_stations import TITAN_CONFIG
 from users import PETR_SHV
@@ -14,8 +16,15 @@ from alerts import (
     clear_alert, clear_alerts_except,
 )
 
+log = logging.getLogger(__name__)
+
 STORAGE_THRESHOLD = 90
 DISK_TEMP_THRESHOLD = 50
+
+# SNMP OID статуса вентиляторов Synology
+OID_SYSTEM_FAN = "1.3.6.1.4.1.6574.1.4.1.0"
+OID_CPU_FAN = "1.3.6.1.4.1.6574.1.4.2.0"
+SNMP_COMMUNITY = "public"   # поменяйте, если на NAS другой community
 
 
 async def _connect_and_login(session, send_errors=True, target_chat_id=None):
@@ -27,6 +36,7 @@ async def _connect_and_login(session, send_errors=True, target_chat_id=None):
         username=PETR_SHV.username,
         password=PETR_SHV.password,
         use_https=True,
+        timeout=30
     )
     try:
         await api.login()
@@ -55,16 +65,16 @@ async def _check_storage(api, target_chat_id=None, send_errors=True):
 
         problem = None
         if used_pct is not None and used_pct > STORAGE_THRESHOLD:
-            problem = f"заполнен на {used_pct}%"
+            problem = f"Том <b>{vol_id}</b> заполнен на {used_pct}%"
         if status and status.lower() != "normal":
             problem = f"статус: {status}"
 
         if problem:
-            problems.append((f"occupancy:{vol_id}", f"Том <b>{vol_id}</b>: {problem}"))
+            problems.append((f"occupancy:{vol_id}", f"{problem}"))
 
         lines.append(
-            f"Том <b>{vol_id}</b>: занято <b>{used_pct}%</b>, статус: {status}\n"
-            + (f"<b>ПРОБЛЕМА</b> {problem}" if problem else "")
+            f"Том <b>{vol_id}</b>: занято <b>{used_pct}%</b>, статус: {status}\n\n"
+            + (f"🚨🚨🚨 <b>ПРОБЛЕМА</b> 🚨🚨🚨\n\n{problem}" if problem else "")
         )
 
     if send_errors:
@@ -101,7 +111,7 @@ async def _check_disks(api, target_chat_id=None, send_errors=True):
 
         lines.append(
             f"Диск <b>{name}</b>: S.M.A.R.T. {smart}, статус {status}, темп {temp}°C\n"
-            + (f"<b>ПРОБЛЕМА</b> {problem}" if problem else "")
+            + (f"🚨🚨🚨 <b>ПРОБЛЕМА</b> 🚨🚨🚨\n\n{problem}" if problem else "")
         )
 
     if send_errors:
@@ -112,37 +122,118 @@ async def _check_disks(api, target_chat_id=None, send_errors=True):
         DiskInfo("\n".join(lines)).send(target_chat_id=target_chat_id)
 
 
-# ---------- Проверка вентиляторов ----------
+# ---------- Проверка вентиляторов (SNMP + журналы) ----------
+
+def _snmp_get(host, oid, community=SNMP_COMMUNITY, timeout=5):
+    """Выполняет snmpget, возвращает строковое значение или None."""
+    try:
+        out = subprocess.check_output(
+            ["snmpget", "-v2c", "-c", community, "-Oqv", host, oid],
+            stderr=subprocess.DEVNULL,
+            timeout=timeout,
+        ).decode().strip()
+        return out
+    except Exception as e:
+        log.debug("SNMP get %s failed: %s", oid, e)
+        return None
+
+
+def _check_fan_status_snmp(host):
+    """
+    Возвращает (system_failed, cpu_failed, reachable).
+    system_failed/cpu_failed: True если значение == "2".
+    reachable: False если SNMP недоступен.
+    """
+    sys_val = _snmp_get(host, OID_SYSTEM_FAN)
+    cpu_val = _snmp_get(host, OID_CPU_FAN)
+
+    if sys_val is None and cpu_val is None:
+        return False, False, False
+
+    system_failed = (sys_val == "2")
+    cpu_failed = (cpu_val == "2")
+    return system_failed, cpu_failed, True
+
+
+async def _search_fan_logs(api):
+    """Ищет в журналах DSM записи о неисправности вентиляторов."""
+    try:
+        await api.log.update()
+        logs = api.log.logs or []
+    except Exception as e:
+        log.debug("Не удалось получить журнал DSM: %s", e)
+        return []
+
+    keywords_fan = ["fan", "вентилятор"]
+    keywords_err = ["fail", "stop", "error", "останов", "сбой", "неисправ"]
+
+    found = []
+    for entry in logs:
+        msg = str(entry.get("msg", "")).lower()
+        if any(k in msg for k in keywords_fan) and any(k in msg for k in keywords_err):
+            found.append(f"[{entry.get('time', '?')}] {entry.get('msg', '')}")
+    return found
+
 
 async def _check_fans(api, target_chat_id=None, send_errors=True):
-    fan_msg = "данные о вентиляторах недоступны через текущий API"
-    problem = None
+    """
+    SNMP определяет наличие неисправности.
+    Если неисправность есть — пытаемся найти подробности в журналах.
+    Режим работы вентиляторов по-прежнему берём из api.hardware.
+    """
+    fan_msg = "статус вентиляторов: норма"
+    problems = []
+
+    # 1. Режим работы вентиляторов через API (сохраняем существующую логику)
     try:
-        data = await api._request("SYNO.Core.System", "get", version=1)
-        sys_data = data.get("data", {}) if isinstance(data, dict) else {}
-        fans = sys_data.get("fan_speed") or sys_data.get("fans")
-        if fans:
-            parts = []
-            for i, f in enumerate(fans):
-                speed = f.get("speed") if isinstance(f, dict) else f
-                parts.append(f"Fan{i+1}: {speed}")
-                if speed == 0:
-                    problem = f"вентилятор остановлен: {f}"
-            fan_msg = ", ".join(parts)
-        else:
-            fan_msg = "данные о вентиляторах не найдены в ответе API"
+        hardware = api.hardware
+        await hardware.update()
+        data = hardware.data
+        fan_data = data.get("fan_speed", {}) if isinstance(data, dict) else {}
+        if fan_data:
+            mode = fan_data.get("dual_fan_speed") or fan_data.get("fan_speed")
+            fan_msg = f"режим вентиляторов: {mode}"
+            if fan_data.get("all_disk_temp_fail"):
+                problems.append("температура дисков ненормальная, вентиляторы не справляются")
     except Exception as e:
-        fan_msg = f"не удалось получить данные о вентиляторах: {e}"
+        log.debug("Не удалось получить режим вентиляторов через API: %s", e)
+
+    # 2. SNMP: надёжное определение неисправности
+    sys_failed, cpu_failed, snmp_reachable = _check_fan_status_snmp(TITAN_CONFIG.host)
+
+    if not snmp_reachable:
+        fan_msg += "; SNMP недоступен, статус вентиляторов не проверен"
+    else:
+        if sys_failed:
+            problems.append("системный вентилятор неисправен")
+        if cpu_failed:
+            problems.append("вентилятор CPU неисправен")
+        if not sys_failed and not cpu_failed:
+            fan_msg += "; SNMP: все вентиляторы в норме"
+
+    # 3. Если SNMP обнаружил неисправность — ищем подробности в журналах
+    log_details = []
+    if sys_failed or cpu_failed:
+        log_details = await _search_fan_logs(api)
+        if log_details:
+            fan_msg += "; журнал: " + " | ".join(log_details[:3])
+        else:
+            fan_msg += "; в журнале подробностей нет"
+
+    problem_text = "; ".join(problems) if problems else None
 
     if send_errors:
-        if problem:
-            FanProblem(problem, fingerprint="fan:stopped").send()
+        if problem_text:
+            detail = problem_text
+            if log_details:
+                detail += "\n" + "\n".join(log_details[:5])
+            FanProblem(detail, fingerprint="fan:failed").send()
         else:
-            clear_alert("fan:stopped")
+            clear_alert("fan:failed")
     elif target_chat_id:
         text = f"Вентиляторы: {fan_msg}"
-        if problem:
-            text += f"\n<b>ПРОБЛЕМА</b> {problem}"
+        if problem_text:
+            text += f"\n🚨🚨🚨 <b>ПРОБЛЕМА</b> 🚨🚨🚨\n\n{problem_text}"
         FanInfo(text).send(target_chat_id=target_chat_id)
 
 
@@ -151,7 +242,7 @@ async def _check_fans(api, target_chat_id=None, send_errors=True):
 async def _run(check_storage=False, check_disks=False, check_fans=False,
                target_chat_id=None, send_errors=True):
     async with aiohttp.ClientSession(
-        connector=aiohttp.TCPConnector(verify_ssl=False)
+        connector=aiohttp.TCPConnector(ssl=False)
     ) as session:
         api = await _connect_and_login(
             session,

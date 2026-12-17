@@ -85,8 +85,8 @@ def _send_telegram(chat_id, text):
     if isinstance(chat_id, tuple):
         chat_id = chat_id[0]
     proxies = {
-        'http': 'socks5://10.76.71.97:10808',
-        'https': 'socks5://10.76.71.97:10808'
+        'http': 'socks5h://ABgkMr:HKnUEr@45.91.209.143:12064',
+        'https': 'socks5h://ABgkMr:HKnUEr@45.91.209.143:12064'
     }
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
     payload = {
@@ -110,7 +110,7 @@ class Alert:
         text = str(self)
 
         if self.is_error:
-            text = f"<b>ОШИБКА!</b>\n\n{text}"
+            text = f"🚨🚨🚨 <b>ПРОБЛЕМА</b> 🚨🚨🚨\n\n{text}"
             if target_chat_id:
                 _send_telegram(target_chat_id, text)
             else:

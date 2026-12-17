@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: nas-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nas_monitor_db
+      POSTGRES_USER: petr_shvedov
+      POSTGRES_PASSWORD: "09azPeter2007@"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - nas_pgdata:/var/lib/postgresql/data
+
+volumes:
+  nas_pgdata:

@@ -3,10 +3,10 @@ from telebot import types
 from telebot import apihelper
 
 apihelper.proxy = {
-    'https': 'socks5://10.76.71.97:10808'
+    'https': 'socks5h://ABgkMr:HKnUEr@45.91.209.143:12064'
 }
 
-from db_manager import add_user, remove_user, init_db
+from db_manager import add_user, remove_user, init_db, check_user
 from monitor import (
     check_space_only, check_disks_only,
     check_fans_only, check_all_info,
@@ -98,7 +98,10 @@ def open_check_menu(message):
 
 @bot.message_handler(func=lambda m: m.text == "Вернуться назад")
 def back_to_main(message):
-    bot.send_message(message.chat.id, "Главное меню", reply_markup=unsubscribed_menu())
+    if check_user(message.chat.id):
+        bot.send_message(message.chat.id, "Главное меню", reply_markup=subscribed_menu())
+    else:
+        bot.send_message(message.chat.id, "Главное меню", reply_markup=unsubscribed_menu())
 
 # --- Обработчики проверок ---
 @bot.message_handler(func=lambda m: m.text == "Проверить свободное место")
@@ -116,8 +119,7 @@ def check_disks(message):
 @bot.message_handler(func=lambda m: m.text == "Проверить состояние вентиляторов")
 def check_fans(message):
     bot.send_message(message.chat.id, "Проверяю вентиляторы...")
-    # TODO: from monitor import check_fans_only
-    # check_fans_only(message.chat.id)
+    check_fans_only(message.chat.id)
     bot.send_message(message.chat.id, "Функция ещё не подключена", reply_markup=check_menu())
 
 @bot.message_handler(func=lambda m: m.text == "Проверить всё")
